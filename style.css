@@ -1,0 +1,176 @@
+:root {
+    --bg-dark: #1a0f0a;
+    --card-bg: #2e1b12;
+    --text-light: #f5e6d3;
+    --accent-orange: #ff6b00;
+    --accent-red: #ff3a00;
+    --error-red: #ff0033;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 20% 30%, rgba(255, 107, 0, 0.05) 0%, transparent 30%),
+                      radial-gradient(circle at 80% 70%, rgba(255, 58, 0, 0.05) 0%, transparent 40%);
+    color: var(--text-light);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 107, 0, 0.3);
+    animation: fireGlow 2s infinite alternate;
+}
+
+@keyframes fireGlow {
+    0% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 5px #ff3a00, 0 0 10px #ff6b00; }
+    100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px #ff3a00, 0 0 25px #ff6b00; }
+}
+
+.icon {
+    font-size: 28px;
+    filter: drop-shadow(0 0 5px var(--accent-orange));
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ff3a00, #ff6b00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 8px rgba(255, 58, 0, 0.5);
+}
+
+.form-container {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 107, 0, 0.2);
+}
+
+.step {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-light);
+    opacity: 0.9;
+    font-size: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    border-radius: 16px;
+    color: var(--text-light);
+    font-size: 16px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.secondary-btn {
+    background: rgba(255, 107, 0, 0.15);
+    border: 1px solid var(--accent-orange);
+    color: var(--text-light);
+    padding: 0 16px;
+    border-radius: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 107, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.info-text {
+    margin-top: 8px;
+    font-size: 14px;
+    min-height: 20px;
+    color: var(--accent-orange);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 58, 0, 0.4);
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 58, 0, 0.6);
+    background: linear-gradient(135deg, #ff4a1a, #ff7b1a);
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-dark: #faf0e6;
+        --card-bg: #fff3e0;
+        --text-light: #1a0f0a;
+    }
+    body {
+        background-image: radial-gradient(circle at 20% 30%, rgba(255, 107, 0, 0.1) 0%, transparent 30%);
+    }
+}

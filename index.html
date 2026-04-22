@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FireMoney – Создание сделки</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <span class="icon">🔥</span>
+            <h1 class="title">FireMoney</h1>
+            <span class="icon">💰</span>
+        </header>
+
+        <main class="form-container">
+            <div class="step">
+                <label for="partner">Контрагент (@username или ID)</label>
+                <div class="input-group">
+                    <input type="text" id="partner" placeholder="@username" autocomplete="off">
+                    <button id="checkPartner" class="secondary-btn">🔍 Проверить</button>
+                </div>
+                <div id="partnerInfo" class="info-text"></div>
+            </div>
+
+            <div class="step">
+                <label for="amount">💰 Сумма сделки (USD)</label>
+                <input type="number" id="amount" placeholder="100" min="1" step="1">
+            </div>
+
+            <div class="step">
+                <label for="description">📝 Описание условий</label>
+                <textarea id="description" rows="3" placeholder="Опишите условия сделки..."></textarea>
+            </div>
+
+            <button id="createDealBtn" class="primary-btn" disabled>🤝 Создать сделку</button>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
